@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BOSS-MD | Ultra Pro Max Developer</title>
+    <!-- Fonts & Icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: radial-gradient(circle at 10% 20%, rgba(0, 0, 0, 0.95) 0%, rgba(10, 10, 20, 1) 90%);
+            color: #fff;
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+        }
+        
+        /* Animated Background */
+        .stars, .twinkling, .clouds {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            width: 100%;
+            height: 100%;
+            display: block;
+            z-index: -1;
+        }
+        
+        .stars {
+            background: #000 url('https://i.imgur.com/YKY28eT.png') repeat top center;
+            z-index: -3;
+        }
+        
+        .twinkling {
+            background: transparent url('https://i.imgur.com/XYr8v3p.png') repeat top center;
+            z-index: -2;
+            animation: move-twink-back 200s linear infinite;
+        }
+        
+        @keyframes move-twink-back {
+            from {background-position: 0 0;}
+            to {background-position: -10000px 5000px;}
+        }
+        
+        /* Main Container */
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+            position: relative;
+            z-index: 10;
+        }
+        
+        /* Premium Glow Effects */
+        .glow-text {
+            text-shadow: 0 0 10px #00ffff, 0 0 20px #ff00ff, 0 0 30px #00ffff, 0 0 40px #ff00ff;
+            animation: glow-pulse 3s ease-in-out infinite;
+        }
+        
+        @keyframes glow-pulse {
+            0% { text-shadow: 0 0 10px #00ffff, 0 0 20px #ff00ff; }
+            50% { text-shadow: 0 0 20px #ff00ff, 0 0 40px #00ffff, 0 0 60px #ff00ff; }
+            100% { text-shadow: 0 0 10px #00ffff, 0 0 20px #ff00ff; }
+        }
+        
+        /* Header Section */
+        .header {
+            text-align: center;
+            padding: 50px 20px;
+            position: relative;
+        }
+        
+        .floating-gif {
+            width: 100%;
+            max-width: 800px;
+            margin: 0 auto;
+            border-radius: 30px;
+            box-shadow: 0 0 50px rgba(255, 0, 255, 0.6), 0 0 100px rgba(0, 255, 255, 0.4);
+            transition: transform 0.5s ease;
+        }
+        
+        .floating-gif:hover {
+            transform: scale(1.02);
+            box-shadow: 0 0 80px #ff00ff, 0 0 150px #00ffff;
+        }
+        
+        .main-title {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 6rem;
+            font-weight: 900;
+            background: linear-gradient(45deg, #ff00ff, #00ffff, #ff00ff, #9900ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin: 30px 0 10px;
+            letter-spacing: 5px;
+            animation: gradient-shift 5s ease infinite;
+            position: relative;
+        }
+        
+        @keyframes gradient-shift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        
+        .sub-title {
+            font-size: 1.8rem;
+            color: #fff;
+            opacity: 0.9;
+            letter-spacing: 3px;
+            margin-bottom: 30px;
+        }
+        
+        .country-badge {
+            background: linear-gradient(135deg, #0066ff, #00cc99);
+            padding: 12px 30px;
+            border-radius: 50px;
+            display: inline-block;
+            font-size: 1.3rem;
+            font-weight: 600;
+            box-shadow: 0 0 30px rgba(0, 255, 255, 0.5);
+            border: 2px solid #fff;
+        }
+        
+        .country-badge i {
+            margin-right: 10px;
+            color: #ffd700;
+        }
+        
+        /* VIP Badge */
+        .vip-badge {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: linear-gradient(135deg, #ffd700, #ffaa00);
+            padding: 15px 30px;
+            border-radius: 50px;
+            font-weight: 900;
+            font-size: 1.5rem;
+            color: #000;
+            box-shadow: 0 0 40px gold;
+            transform: rotate(5deg);
+            border: 3px solid #fff;
+            z-index: 100;
+            animation: vip-pulse 2s ease-in-out infinite;
+        }
+        
+        @keyframes vip-pulse {
+            0% { transform: rotate(5deg) scale(1); }
+            50% { transform: rotate(5deg) scale(1.1); box-shadow: 0 0 60px gold; }
+            100% { transform: rotate(5deg) scale(1); }
+        }
+        
+        /* Cards Grid */
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+            margin: 60px 0;
+        }
+        
+        .card {
+            background: rgba(20, 20, 40, 0.8);
+            backdrop-filter: blur(10px);
+            border: 2px solid rgba(255, 0, 255, 0.5);
+            border-radius: 30px;
+            padding: 30px;
+            box-shadow: 0 0 40px rgba(255, 0, 255, 0.3), 0 0 80px rgba(0, 255, 255, 0.2);
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+            transform: rotate(45deg);
+            animation: shine 6s ease-in-out infinite;
+        }
+        
+        @keyframes shine {
+            0% { transform: translateX(-100%) rotate(45deg); }
+            100% { transform: translateX(100%) rotate(45deg); }
+        }
+        
+        .card:hover {
+            transform: translateY(-15px) scale(1.02);
+            box-shadow: 0 0 60px #ff00ff, 0 0 120px #00ffff;
+            border-color: #00ffff;
+        }
+        
+        .card-icon {
+            font-size: 3rem;
+            color: #ff00ff;
+            margin-bottom: 20px;
+            text-shadow: 0 0 20px #ff00ff;
+        }
+        
+        .card h2 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 2rem;
+            margin-bottom: 20px;
+            background: linear-gradient(90deg, #ff00ff, #00ffff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .card-content {
+            font-size: 1.2rem;
+            line-height: 2;
+        }
+        
+        .card-content i {
+            color: #00ffff;
+            width: 30px;
+            margin-right: 10px;
+        }
+        
+        .card-content a {
+            color: #ff00ff;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+            border-bottom: 2px solid transparent;
+        }
+        
+        .card-content a:hover {
+            color: #00ffff;
+            border-bottom-color: #00ffff;
+            text-shadow: 0 0 10px #00ffff;
+        }
+        
+        /* Buttons */
+        .btn {
+            display: inline-block;
+            padding: 15px 40px;
+            margin: 10px;
+            border-radius: 50px;
+            font-size: 1.2rem;
+            font-weight: 700;
+            text-decoration: none;
+            color: #fff;
+            background: linear-gradient(135deg, #ff00ff, #9900ff);
+            border: 2px solid #fff;
+            box-shadow: 0 0 30px #ff00ff;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            transition: left 0.5s ease;
+        }
+        
+        .btn:hover::before {
+            left: 100%;
+        }
+        
+        .btn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 0 50px #ff00ff, 0 0 100px #00ffff;
+            background: linear-gradient(135deg, #00ffff, #0066ff);
+        }
+        
+        .btn-warning {
+            background: linear-gradient(135deg, #ffd700, #ffaa00);
+            color: #000;
+            box-shadow: 0 0 30px gold;
+        }
+        
+        .btn-warning:hover {
+            background: linear-gradient(135deg, #ffaa00, #ffd700);
+        }
+        
+        .btn-success {
+            background: linear-gradient(135deg, #00ff99, #00cc66);
+            box-shadow: 0 0 30px #00ff99;
+        }
+        
+        .btn-success:hover {
+            background: linear-gradient(135deg, #00cc66, #00ff99);
+        }
+        
+        /* Team Section */
+        .team-section {
+            margin: 80px 0;
+        }
+        
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 40px;
+            margin-top: 50px;
+        }
+        
+        .team-card {
+            background: rgba(30, 30, 50, 0.9);
+            border-radius: 40px;
+            padding: 40px 20px;
+            text-align: center;
+            border: 3px solid transparent;
+            background-image: linear-gradient(rgba(30,30,50,0.9), rgba(30,30,50,0.9)), 
+                              linear-gradient(45deg, #ff00ff, #00ffff, #ff00ff);
+            background-origin: border-box;
+            background-clip: padding-box, border-box;
+            transition: all 0.4s;
+        }
+        
+        .team-card:hover {
+            transform: translateY(-20px);
+            box-shadow: 0 0 60px #ff00ff;
+        }
+        
+        .team-avatar {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            border: 5px solid #ff00ff;
+            box-shadow: 0 0 40px #ff00ff;
+            margin: 0 auto 20px;
+            overflow: hidden;
+        }
+        
+        .team-avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .team-card h3 {
+            font-size: 2rem;
+            font-weight: 900;
+            background: linear-gradient(90deg, #ff00ff, #00ffff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 10px;
+        }
+        
+        .team-card p {
+            font-size: 1.2rem;
+            color: #ccc;
+            margin-bottom: 20px;
+        }
+        
+        .team-social a {
+            color: #fff;
+            font-size: 1.8rem;
+            margin: 0 10px;
+            transition: all 0.3s;
+        }
+        
+        .team-social a:hover {
+            color: #ff00ff;
+            transform: scale(1.3);
+            text-shadow: 0 0 20px #ff00ff;
+        }
+        
+        /* Payment Section */
+        .payment-section {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin: 50px 0;
+        }
+        
+        .payment-card {
+            background: linear-gradient(135deg, #1a1a2e, #16213e);
+            border-radius: 30px;
+            padding: 30px;
+            text-align: center;
+            border: 2px solid #ffd700;
+            box-shadow: 0 0 50px rgba(255, 215, 0, 0.3);
+        }
+        
+        .payment-card h3 {
+            font-size: 2rem;
+            color: #ffd700;
+            margin-bottom: 20px;
+        }
+        
+        .payment-number {
+            font-size: 1.8rem;
+            font-weight: 700;
+            background: rgba(0,0,0,0.5);
+            padding: 15px;
+            border-radius: 50px;
+            border: 2px solid #ffd700;
+            color: #fff;
+            word-break: break-all;
+        }
+        
+        /* Deploy Section */
+        .deploy-section {
+            background: linear-gradient(135deg, #1a0033, #000066);
+            border-radius: 60px;
+            padding: 60px;
+            margin: 80px 0;
+            text-align: center;
+            border: 3px solid #ff00ff;
+            box-shadow: 0 0 80px #ff00ff;
+        }
+        
+        .deploy-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 20px;
+            margin: 40px 0;
+        }
+        
+        .deploy-btn {
+            padding: 20px 50px;
+            font-size: 1.5rem;
+            border-radius: 60px;
+            background: linear-gradient(135deg, #00ffff, #0066ff);
+            color: #000;
+            font-weight: 900;
+            text-decoration: none;
+            border: 3px solid #fff;
+            box-shadow: 0 0 40px #00ffff;
+            transition: all 0.3s;
+        }
+        
+        .deploy-btn:hover {
+            transform: scale(1.15) rotate(2deg);
+            box-shadow: 0 0 70px #00ffff;
+            background: linear-gradient(135deg, #ff00ff, #9900ff);
+            color: #fff;
+        }
+        
+        /* Counter Section */
+        .counter-section {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 40px;
+            margin: 50px 0;
+        }
+        
+        .counter-box {
+            background: rgba(0,0,0,0.7);
+            padding: 30px 50px;
+            border-radius: 40px;
+            border: 2px solid #ff00ff;
+            box-shadow: 0 0 40px #ff00ff;
+            text-align: center;
+        }
+        
+        .counter-number {
+            font-size: 4rem;
+            font-weight: 900;
+            background: linear-gradient(45deg, #ff00ff, #00ffff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .counter-label {
+            font-size: 1.5rem;
+            color: #fff;
+        }
+        
+        /* Footer */
+        .footer {
+            text-align: center;
+            padding: 40px 0;
+            margin-top: 80px;
+            border-top: 2px solid #ff00ff;
+            background: rgba(0,0,0,0.5);
+            backdrop-filter: blur(10px);
+        }
+        
+        .footer p {
+            font-size: 1.2rem;
+            color: #ccc;
+        }
+        
+        .footer i {
+            color: #ff00ff;
+            animation: heartbeat 1.5s ease-in-out infinite;
+        }
+        
+        @keyframes heartbeat {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+            100% { transform: scale(1); }
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .main-title {
+                font-size: 3rem;
+            }
+            .sub-title {
+                font-size: 1.2rem;
+            }
+            .vip-badge {
+                position: relative;
+                top: 0;
+                right: 0;
+                margin: 20px auto;
+                width: fit-content;
+                font-size: 1.2rem;
+                padding: 10px 20px;
+            }
+            .btn {
+                display: block;
+                margin: 10px auto;
+                width: 90%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Animated Background -->
+    <div class="stars"></div>
+    <div class="twinkling"></div>
+    
+    <!-- VIP Badge -->
+    <div class="vip-badge">
+        <i class="fas fa-crown"></i> VIP ULTRA PRO MAX <i class="fas fa-crown"></i>
+    </div>
+    
+    <div class="container">
+        <!-- Header Section -->
+        <div class="header">
+            <img src="https://files.catbox.moe/o0xuiu.jpg" alt="BOSS-MD Banner" class="floating-gif">
+            
+            <h1 class="main-title glow-text">BOSS-MD</h1>
+            <h2 class="sub-title">⚡ ULTRA PRO MAX DEVELOPER ⚡</h2>
+            
+            <div class="country-badge">
+                <i class="fas fa-map-marker-alt"></i> PAKISTAN 🇵🇰
+            </div>
+            
+            <div style="margin: 40px 0;">
+                <img src="https://readme-typing-svg.herokuapp.com?font=Orbitron&size=30&duration=3000&pause=1000&color=FF00FF&center=true&vCenter=true&width=600&lines=✨+WELCOME+TO+BOSS-MD+WORLD+✨;🔥+PAKISTAN'S+NO.1+DEVELOPER+🔥;💫+ULTRA+PRO+MAX+VIP+SERVICES+💫;🚀+DEPLOY+YOUR+BOT+IN+1+CLICK+🚀" alt="Typing Effect">
+            </div>
+            
+            <a href="https://wa.me/923076411099" class="btn"><i class="fab fa-whatsapp"></i> CONTACT OWNER</a>
+            <a href="https://github.com/bosstech-collab/Boss-md-" class="btn btn-warning"><i class="fab fa-github"></i> GITHUB REPO</a>
+            <a href="https://pairing-site-boss-874t.onrender.com/pair" class="btn btn-success"><i class="fas fa-link"></i> PAIRING SITE</a>
+        </div>
+        
+        <!-- Counter Section -->
+        <div class="counter-section">
+            <div class="counter-box">
+                <div class="counter-number">50K+</div>
+                <div class="counter-label">BOT USERS</div>
+            </div>
+            <div class="counter-box">
+                <div class="counter-number">100+</div>
+                <div class="counter-label">COMMANDS</div>
+            </div>
+            <div class="counter-box">
+                <div class="counter-number">24/7</div>
+                <div class="counter-label">ACTIVE</div>
+            </div>
+        </div>
+        
+        <!-- Cards Grid -->
+        <div class="cards-grid">
+            <!-- Owner Card -->
+            <div class="card">
+                <div class="card-icon"><i class="fas fa-crown"></i></div>
+                <h2>OWNER INFO</h2>
+                <div class="card-content">
+                    <p><i class="fas fa-user"></i> <strong>BOSS-MD</strong></p>
+                    <p><i class="fas fa-phone"></i> <a href="https://wa.me/923076411099">+92 307 6411099</a></p>
+                    <p><i class="fab fa-whatsapp"></i> <a href="https://wa.me/923076411099">Chat on WhatsApp</a></p>
+                    <p><i class="fab fa-github"></i> <a href="https://github.com/bosstech-collab">bosstech-collab</a></p>
+                    <p><i class="fas fa-map-pin"></i> Pakistan 🇵🇰</p>
+                </div>
+            </div>
+            
+            <!-- Bot Info Card -->
+            <div class="card">
+                <div class="card-icon"><i class="fas fa-robot"></i></div>
+                <h2>BOT INFO</h2>
+                <div class="card-content">
+                    <p><i class="fas fa-code-branch"></i> <strong>BOSS-MD v3.5</strong></p>
+                    <p><i class="fas fa-cubes"></i> 100+ Commands</p>
+                    <p><i class="fas fa-shield-alt"></i> Anti-Ban System</p>
+                    <p><i class="fas fa-clock"></i> 24/7 Uptime</p>
+                    <p><i class="fas fa-users"></i> Multi-Device Support</p>
+                </div>
+            </div>
+            
+            <!-- Payment Card -->
+            <div class="card">
+                <div class="card-icon"><i class="fas fa-coins"></i></div>
+                <h2>PAYMENT INFO</h2>
+                <div class="card-content">
+                    <p><i class="fas fa-money-bill-wave"></i> <strong>EasyPaisa:</strong></p>
+                    <p style="font-size: 1.5rem; color: #00ffff;">+92 348 7690170</p>
+                    <p><i class="fas fa-money-bill-wave"></i> <strong>JazzCash:</strong></p>
+                    <p style="font-size: 1.5rem; color: #ff00ff;">+
